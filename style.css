@@ -1,0 +1,421 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #151F28;
+  font-family: sans-serif;
+  min-height: 100vh;
+  line-height: 1.5;
+  color: #fff;
+}
+
+.navbar{
+    font-family:monospace;
+}
+.bc{
+    background-color: #1a1a1a;
+}
+/* NAvbara */
+
+.nav-link {
+    position: relative;
+    display: block;
+    padding: 7px 15px;
+    text-decoration: none;
+    text-transform: uppercase;
+    color: #ebebebf5;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 1s;
+    z-index: 1;
+  }
+  
+  .nav-link:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: scaleY(2);
+    transition: 1s;
+    border-top: 2px solid rgb(255, 255, 255);
+    border-bottom: 2px solid rgb(255, 255, 255);
+    z-index: 2;
+  }
+  
+  .nav-link:after {
+    content: "";
+    background: rgb(255, 255, 255);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transition: 1s;
+    transform: scale(0);
+    z-index: -1;
+  }
+  .nav-link:hover {
+    color: #000000; /* Ubah jadi putih */
+  }
+  .nav-link:hover:before {
+    transform: scaleY(1.2);
+    opacity: 1;
+  }
+  .nav-link:hover:after {
+    transform: scale(1);
+  }
+ 
+
+/* Home */
+.banner{
+  height: 100vh;
+  margin-top: 0;
+  padding-top: 0;
+  background: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),url(gmbr/h2.jpg);
+  background-size: cover;
+  background-position: center;
+}
+.content{
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+}
+.textt{
+  color: rgb(227, 227, 227);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* @media (max-width: 768px) {
+  .textt {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+
+  .textt h2 {
+    font-size: 1.3rem;
+  }
+
+  .textt p,
+  .textt li {
+    font-size: 0.9rem;
+  }
+} */
+
+.card {
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Layanan */
+.card {
+  min-height: 100%; /* Pastikan tinggi card minimal 100% agar sejajar dengan card lain */
+  display: flex; /* Gunakan flexbox untuk layout */
+  flex-direction: column; /* Susun konten secara vertikal */
+}
+
+.card-body {
+  flex: 1; /* Isi sisa ruang dalam card */
+  display: flex; /* Jadikan card-body flex container */
+  flex-direction: column; /* Susun kontennya dari atas ke bawah */
+  justify-content: space-between; /* Jarak antar elemen merata secara vertikal */
+}
+
+.card-img-top {
+  object-fit: cover; /* Gambar memenuhi area dengan crop jika perlu, tidak merusak rasio */
+  height: 250px; /* Semua gambar diatur tinggi tetap agar tidak loncat-loncat */
+}
+
+.rating{
+  color: gold;
+}
+
+/* Galaeri */
+
+/* Tambahkan padding agar section bisa dipisah */
+section {
+  padding: 80px 0;
+  text-align: center;
+}
+
+/* Untuk kontainer galeri */
+#galeri .container {
+  display: flex;
+  flex-direction: column; /* Buat isinya vertikal */
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* Box rotasi 3D */
+.box:hover {
+  animation-play-state: paused;
+}
+
+/* Saat span (gambar tunggal) di-hover */
+.box span:hover {
+  animation-play-state: paused;
+  z-index: 3; /* biar muncul di atas elemen lain */
+}
+
+/* Scale hanya gambar yang sedang di-hover */
+.box span:hover img {
+  transform: scale(1.1);
+  transition: transform 0.4s ease-in-out;
+}
+
+/* Semua gambar normal */
+.box span img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform 0.4s ease-in-out;
+}
+
+.box {
+  margin-top: 100px;
+  position: relative;
+  width: 200px;
+  height: 300px;
+  transform-style: preserve-3d;
+  transform: perspective(1000px);
+  animation: animate 30s linear infinite;
+}
+
+@keyframes animate {
+  0% {
+    transform: perspective(1000px) rotateY(0deg);
+  }
+  100% {
+    transform: perspective(1000px) rotateY(360deg);
+  }
+}
+
+.box span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  transform: rotateY(calc(var(--i) * 36deg)) translateZ(360px); /* pakai 36deg jika 10 gambar */
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Teks di atas gambar */
+.teks-gambar {
+  position: absolute;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  width: 100%;
+  color: white;
+  text-align: center;
+  padding: 10px 0;
+  font-size: 1rem;
+  font-weight: bold;
+  z-index: 1;
+}
+
+
+.box span::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.5);
+}
+
+/* .box span img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+} */
+
+/* TESTIMONI */
+#testimoni {
+  margin-top: 100px;
+}
+
+.marquee-wrapper {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-content {
+  display: inline-flex;
+  width: max-content;
+  animation: marquee 20s linear infinite;
+  gap: 1rem;
+}
+
+
+.card-testimoni {
+  min-width: 250px;
+  max-width: 300px;
+  padding: 20px;
+  background-color: white;
+  color: black;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-testimoni h5 {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.card-testimoni p {
+  font-size: 14px;
+  color: #555;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* ❗ Batasi 3 baris */
+  -webkit-box-orient: vertical;
+  text-overflow: ellipsis;
+}
+
+
+  /* Marquee animation */
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  
+  /* FAQ */
+  .wrapper-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 100px;
+    min-height: 70vh; /* pastikan penuh 1 layar */
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  
+  .contentbb {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    max-width: 600px;
+    /* background-color: rgba(12, 11, 11, 0.786); */
+    margin-top: 0;
+    border-radius: 10px;
+    height: 65%;
+  }
+  
+  .accordion-item {
+    text-align: center;
+    width: 90%;
+  }
+  
+  .accordion-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1em;
+    min-height: 3.5rem;
+    cursor: pointer;
+  }
+  
+  .accordion-item-title {
+    color: rgba(255, 255, 255, 0.758);
+    font-size: 1.125rem;
+    font-weight: 400;
+    text-align: left;
+  }
+  
+  .accordion-item-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+  }
+  
+  .accordion-item-body-content {
+    width: 80%;
+    padding-top: 1em;
+    color: #fff;
+    text-align: left;
+  }
+  
+  .icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    border: 2px solid;
+    width: 34px;
+    height: 34px;
+    color: #f7f8fc;
+    transition: color 0.25s;
+    position: relative;
+    border-radius: 100%;
+  }
+  
+  .icon:before {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 2px;
+    background-color: white;
+    border-radius: 20px;
+    pointer-events: all;
+    transition: all 0.3s ease-in-out;
+  }
+  
+  .icon:after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 14px;
+    background-color: white;
+    border-radius: 20px;
+    transition: all 0.3s ease-in-out;
+  }
+  
+  /* JavaScript */
+  .accordion-item-header.active > .icon::before {
+    transform: rotate(180deg);
+  }
+  
+  .accordion-item-header.active > .icon::after {
+    transform: rotate(90deg);
+  }
+  
+  .divider {
+    width: 100%;
+    height: 1px;
+    margin: 10px 0 10px 0;
+    background-color: #dae1f5;
+  }
+  
